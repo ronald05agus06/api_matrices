@@ -5,7 +5,9 @@ from app.schemas import Login, Matrices
 from app.security import crear_token, password_correcta, usuario_actual
 
 app = FastAPI(title="API Multiplicación de Matrices")
-
+@app.get("/", include_in_schema=False)
+def inicio():
+    return {"mensaje": "API de matrices funcionando", "docs": "/docs"}
 
 @app.post("/login")
 def login(datos: Login, db=Depends(get_db)):
