@@ -1,0 +1,26 @@
+# Cambia @host por tu URL pública (local: http://127.0.0.1:8000)
+@host = https://TU-API.onrender.com
+
+### 1. Login
+# @name login
+POST {{host}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 2. Multiplicar matrices (A 2x3 por B 3x2)
+POST {{host}}/multiplica
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.access_token}}
+
+{
+  "a": [[1, 2, 3], [4, 5, 6]],
+  "b": [[7, 8], [9, 10], [11, 12]]
+}
+
+### 3. Credenciales del usuario autenticado
+GET {{host}}/credenciales
+Authorization: Bearer {{login.response.body.access_token}}
